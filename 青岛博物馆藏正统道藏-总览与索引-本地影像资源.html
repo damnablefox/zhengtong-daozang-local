@@ -237,6 +237,11 @@
   .vside .vfun:hover:not(.off){color:var(--accent);background:var(--accent-soft)}
   .vside .vfun.on{background:var(--accent);color:#fff}
   .vside .vfun.off{opacity:.28;cursor:default;text-decoration:line-through}
+
+  /* 朱紅藏本印章：可點擊跳轉 GitHub 倉庫 */
+  a.mark,a.vmark,a.seal{text-decoration:none;cursor:pointer;transition:opacity .16s}
+  a.mark:hover,a.vmark:hover,a.seal:hover{opacity:.78}
+  a.mark:active,a.vmark:active,a.seal:active{transform:rotate(-3deg) scale(.94)}
 </style>
 </head>
 <body>
@@ -257,7 +262,7 @@
         </div>
         <p class="intro">此部為明正統十年內府雕版、萬曆年間刷印之本，經「佛道之爭」後由神宗敕諭頒賜嶗山太清宮，四百餘年庋藏山中，故存世最為完整。全帙依<b>千字文</b>編次，自「天」字至「英」字，共 <b>480 函位</b>、實存 <b>478 函</b>（缺「知」「景」二函）、<b>4,487 幅</b>高清影像，總計約 <b>57.8 GB</b>。每幅為整冊展開之長卷掃描，可放大細讀。</p>
       </div>
-      <div class="seal">青博<br>藏本</div>
+      <a class="seal" href="https://github.com/damnablefox/zhengtong-daozang-local" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang-local">青博<br>藏本</a>
     </div>
   </div>
 </header>
@@ -311,7 +316,7 @@
 <div class="viewer" id="viewer" hidden>
   <aside class="vside">
     <div class="vb">
-      <div class="vbt"><span class="vmark">博</span>青島市博物館</div>
+      <div class="vbt"><a class="vmark" href="https://github.com/damnablefox/zhengtong-daozang-local" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang-local">博</a>青島市博物館</div>
       <div class="vbs">478 函（480 函位）· 4,487 幅<br>整函經折裝長卷</div>
     </div>
     <div class="vnav">
