@@ -83,6 +83,7 @@
 │   ├─ nlc-volumes.csv                 # 国图藏本 4,752 册下载清单
 │   └─ qingdao-figures.csv             # 青博藏本 4,487 幅下载清单
 ├─ .gitignore                          # 忽略 *.pdf、*.jpg 与脚本运行产物
+├─ LICENSE                             # MIT License
 └─ README.md
 ```
 
@@ -171,9 +172,12 @@ pwsh -ExecutionPolicy Bypass -File scripts\download-qd-daozang-jpgs.ps1 -Max 5 -
 
 ## 许可
 
-索引页面、目录数据与下载脚本为本项目自行整理编写，可供个人学习与研究使用；转载或商业使用请先取得联系。
+页面、目录数据与下载脚本采用 [MIT License](LICENSE)。
 
-页面内嵌字体另有授权：京华老宋体为免费商用字体；霞鹜文楷（LXGW WenKai）依 SIL Open Font License 1.1。
+内嵌字体另有其授权：
+
+- **京华老宋体** — 免费商用字体，版权归原作者
+- **霞鹜文楷 LXGW WenKai** — SIL Open Font License 1.1
 
 ---
 
