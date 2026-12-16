@@ -139,7 +139,7 @@
   .row .vol b{font-family:var(--f-song);font-size:15px;font-weight:400}
   .row .funlab{font-family:var(--f-song);font-size:15px;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
   .row .title{min-width:0}
-  .row .jn{font-size:15px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .jn{font-family:var(--f-song);font-size:15px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .jv{font-size:12px;color:var(--muted);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row .pg{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
   .row .act{display:flex;gap:5px;justify-content:flex-end;align-items:center}
@@ -148,7 +148,7 @@
   .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:12px}
   .name-card{border:1px solid var(--line);border-radius:3px;background:var(--paper-2);padding:12px 15px;cursor:pointer;transition:.16s;box-shadow:var(--shadow)}
   .name-card:hover{border-color:var(--accent);transform:translateY(-1px)}
-  .name-card h3{margin:0 0 4px;font-size:15px;letter-spacing:.01em;font-weight:400}
+  .name-card h3{margin:0 0 4px;font-size:15px;letter-spacing:.01em;font-weight:400;font-family:var(--f-song)}
   .name-card .meta{font-size:12px;color:var(--muted);letter-spacing:.02em}
   .detail{grid-column:1/-1;border:1px solid var(--accent);border-radius:3px;background:var(--paper-3);padding:14px 16px;box-shadow:var(--shadow)}
   .detail h4{margin:0 0 10px;font-size:14px;letter-spacing:.04em;color:var(--accent);font-weight:400;font-family:var(--f-song)}
@@ -174,6 +174,8 @@
   :root{--accent:#9c2b23;--accent-soft:rgba(156,43,35,.10);--seal:#9c2b23}
   .chip .cv{font-size:11px;color:var(--muted);margin-left:5px;letter-spacing:0}
   .chip:hover .cv{color:rgba(255,255,255,.88)}
+  .chip .fl{font-family:var(--f-song);color:var(--accent);margin-right:5px;letter-spacing:.04em}
+  .chip:hover .fl{color:rgba(255,255,255,.88)}
   /* 冊名頁查看 */
   .cover{position:fixed;inset:0;z-index:200;background:#161412;display:flex;flex-direction:row}
   .cover[hidden]{display:none}
@@ -520,7 +522,7 @@ function buildGroups(){
     const key = ni + '|' + r[0];
     if(!map.has(key)) map.set(key, { ni, b:r[0], vols:[], rows:[], pages:0, seen:new Set() });
     const g = map.get(key);
-    g.rows.push({ b:r[0], v:r[1], obj:r[5], bid:r[6], vol });
+    g.rows.push({ b:r[0], v:r[1], obj:r[5], bid:r[6], vol, fl:r[7]||'' });
     g.vols.push(vol);
     if(!g.seen.has(r[1])){ g.seen.add(r[1]); g.pages += r[2]; }
   });});
@@ -528,7 +530,7 @@ function buildGroups(){
     const vs = g.rows.map(x => x.v);
     const byVol = new Map();
     g.rows.forEach(x => {
-      if(!byVol.has(x.v)) byVol.set(x.v, { b:x.b, v:x.v, obj:x.obj, bid:x.bid, vols:[] });
+      if(!byVol.has(x.v)) byVol.set(x.v, { b:x.b, v:x.v, obj:x.obj, bid:x.bid, fl:x.fl, vols:[] });
       byVol.get(x.v).vols.push(x.vol);
     });
     return { key, ni:g.ni, b:g.b, name:NAMES[g.ni], min:Math.min(...vs), max:Math.max(...vs),
@@ -555,7 +557,7 @@ function renderNames(){
     const volText = g.vols.length > 3 ? `${g.vols[0]} 等 ${g.vols.length} 卷` : g.vols.join('、');
     if(!open) return `<div class="name-card" onclick="openName('${g.key}', event)"><h3>${hl(g.name,q)}</h3>
       <div class="meta">${span} · ${g.pages} 頁 · ${volText}</div></div>`;
-    const chips = g.units.slice(0,80).map(r => `<a class="chip" href="${pdfOf(r)}" onclick="event.preventDefault();openPdfBy(${r.b},${r.v})" title="${r.vols.join('、')}　${r.obj}">第${r.v}冊<span class="cv">${esc(r.vols.join('、'))}</span></a>`).join('');
+    const chips = g.units.slice(0,80).map(r => `<a class="chip" href="${pdfOf(r)}" onclick="event.preventDefault();openPdfBy(${r.b},${r.v})" title="${r.vols.join('、')}　${r.obj}">${r.fl?`<span class="fl">${esc(r.fl)}</span>`:''}第${r.v}冊<span class="cv">${esc(r.vols.join('、'))}</span></a>`).join('');
     return `<div class="detail" onclick="event.stopPropagation()"><h4 style="cursor:pointer" title="點擊收起" onclick="openName('${g.key}', event)">${esc(g.name)}　<span style="color:#8a7d68;font-family:inherit">${span} · ${g.pages} 頁</span></h4>
       <div class="chips">${chips}${g.units.length>80?'<span class="chip" style="cursor:default">…</span>':''}</div></div>`;
   }).join('') || '<div style="padding:32px;color:#8a7d68">沒有符合條件的經名</div>';
