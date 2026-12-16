@@ -456,8 +456,7 @@ function renderVol(){
       <div class="vol">第 <b>${p4(v)}</b> 冊</div>
       <div class="title"><div class="jn" title="${esc(jn)}">${hl(jn,q)}</div><div class="jv">${hl(jv,q)}　·　${bookName(b)}<span class="tagline">${esc(obj)}</span></div></div>
       <div class="pg">${p} 頁</div><div class="pg">${sizeText(sz)}</div>
-      <div class="act"><a class="btn" href="${pdfOf(r)}#page=1" onclick="event.preventDefault();openPdfBy(${b},${v},1)">打開冊名頁</a>
-        <a class="btn primary" href="${pdfOf(r)}" onclick="event.preventDefault();openPdfBy(${b},${v})">在線閱覽</a></div>
+      <div class="act"><a class="btn primary" href="${pdfOf(r)}" onclick="event.preventDefault();openPdfBy(${b},${v})">閱覽全冊</a></div>
     </div>`;
   }).join('') || '<div style="padding:32px;text-align:center;color:#8a7d68">沒有符合條件的冊</div>';
   pagerEl.innerHTML = `<button ${state.page<=1?'disabled':''} onclick="go(${state.page-1})">上一頁</button>
