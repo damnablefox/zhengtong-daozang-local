@@ -608,6 +608,16 @@ async function pvIdbSet(k, v){
     });
   } catch(e){}
 }
+async function pvIdbDel(k){
+  try {
+    const db = await pvIdb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').delete(k);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  } catch(e){}
+}
 /* 依目錄句柄按需取檔（相容頁面所在根目錄、藏本目錄與道藏/續道藏子目錄等各層級） */
 async function pvHandleFile(r){
   if(!PVH.dir || !r) return null;
@@ -623,31 +633,48 @@ async function pvHandleFile(r){
   }
   return null;
 }
-async function pvAskDir(){
-  if(window.showDirectoryPicker && !PVH.dir){
-    try {
-      const h = await window.showDirectoryPicker({ id:'dz-pdf', mode:'read' });
-      PVH.dir = h;
-      PVH.perm = await h.queryPermission({ mode:'read' });
-      await pvIdbSet('dir', h);
-      const probe = await pvHandleFile(PV.r || ROWS[0]);
-      if(!probe){ PVH.dir = null; toast('該資料夾內沒有找到 PDF，請選擇 国图藏正统道藏 或 道藏／續道藏 所在目錄'); return; }
-      pvDirLabel();
-      toast('已記住本機資料夾，之後無需再選');
-      if(PV.r) pvOpenDoc();
-      return;
-    } catch(e){
-      if(e && e.name === 'AbortError') return;
-      PVH.dir = null;
-    }
+/* 檢查句柄是否真能定位到本庫的冊（防止恢復的目錄已移動或曾選錯） */
+async function pvProbeDir(){
+  if(!PVH.dir) return false;
+  const picks = [PV.r, ROWS[0], ROWS[1], ROWS[ROWS.length - 1]].filter(Boolean);
+  for(const r of picks){ if(await pvHandleFile(r)) return true; }
+  return false;
+}
+/* 選擇新的本機資料夾；回傳 true 表示已處理（成功、取消或選錯），false 表示可退回 input webkitdirectory */
+async function pvPickNewDir(){
+  if(!window.showDirectoryPicker) return false;
+  let h;
+  try { h = await window.showDirectoryPicker({ id:'dz-pdf', mode:'read' }); }
+  catch(e){ if(e && e.name === 'AbortError') return true; PVH.dir = null; return false; }
+  PVH.dir = h;
+  try { PVH.perm = await h.queryPermission({ mode:'read' }); } catch(e){ PVH.perm = 'prompt'; }
+  if(!(await pvProbeDir())){
+    PVH.dir = null; PVH.perm = 'prompt';
+    toast('該資料夾內沒有找到 PDF，請選擇 国图藏正统道藏 或 道藏／續道藏 所在目錄');
+    return true;
   }
+  await pvIdbSet('dir', h);
+  pvDirLabel();
+  toast('已記住本機資料夾，之後無需再選');
+  if(PV.r) pvOpenDoc();
+  return true;
+}
+async function pvAskDir(){
+  if(!PVH.dir && await pvPickNewDir()) return;
   if(PVH.dir && PVH.perm !== 'granted'){
     try { PVH.perm = await PVH.dir.requestPermission({ mode:'read' }); } catch(e){}
     if(PVH.perm === 'granted'){
+      if(await pvProbeDir()){
+        pvDirLabel();
+        toast('已恢復本機資料夾授權');
+        if(PV.r) pvOpenDoc();
+        return;
+      }
+      /* 授權已給卻讀不到本庫的冊：句柄已失效或目錄已移動，清除後重新選擇 */
+      PVH.dir = null; PVH.perm = 'prompt';
+      await pvIdbDel('dir');
       pvDirLabel();
-      toast('已恢復本機資料夾授權');
-      if(PV.r) pvOpenDoc();
-      return;
+      if(await pvPickNewDir()) return;
     }
   }
   const el = document.getElementById('pvDir');
@@ -983,6 +1010,11 @@ document.addEventListener('keydown', e => {
   if(!h || !h.queryPermission) return;
   PVH.dir = h;
   try { PVH.perm = await h.queryPermission({ mode:'read' }); } catch(e){ PVH.perm = 'prompt'; }
+  if(PVH.perm === 'granted' && !(await pvProbeDir())){
+    /* 記住的句柄已不可用（曾選錯目錄或目錄已移動），清除它，勿再誤報「授權有效」 */
+    PVH.dir = null; PVH.perm = 'prompt';
+    await pvIdbDel('dir');
+  }
   pvDirLabel();
 })();
 
