@@ -309,7 +309,7 @@
 
 <footer class="wrap">
   <p><b class="k">來源</b>青島市博物館藏明正統十年內府刻版《道藏》，萬曆二十七年敕賜嶗山太清宮，為該館鎮館之寶，入選第一批國家珍貴古籍名錄。<a class="src" href="https://www.4dmodel.com/SuperTwoCustom/QingDao/#/text/24" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸青島市博物館所有，本頁僅作目錄索引與本地閱讀導航。</p>
-  <p><b class="k">結構</b>共 478 函（480 函位）、4,487 幅、57.79 GB；函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。每函各幅依序對應一函號（函目加中文序數，如函目「天」十幅即函號「天一」至「天十」），幅端可見帶圈或墨書函號標識。單幅為整冊展開長卷（例 23,674 × 720 像素，約 13–15 MB）；影像置於 <code>青岛藏正统道藏/道藏/</code>，路徑 <code>{函序4位}_{函目}/{函目}_{幅序4位}.jpg</code>。</p>
+  <p><b class="k">結構</b>共 478 函（480 函位）、4,487 幅、57.79 GB；函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。除「思」函外，每函各幅依序對應一函號（函目加中文序數，如函目「天」十幅即函號「天一」至「天十」）；「思」函 18 幅實為思一至思九共九個函號，每函號兩幅。幅端可見帶圈或墨書函號標識。單幅為整冊展開長卷（例 23,674 × 720 像素，約 13–15 MB）；影像置於 <code>青岛藏正统道藏/道藏/</code>，路徑 <code>{函序4位}_{函目}/{函目}_{幅序4位}.jpg</code>。</p>
   <p><b class="k">取用</b>本文件置於與 <code>青岛藏正统道藏/</code> 同級的位置即可直接開啟本地大圖；內置閱覽器可縮放、拖動，亦可「打開本幅」或「下載」。</p>
   <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。函次索引「閱覽全函」與函目表各幅按鈕均可開內置閱覽器；<code>←</code> <code>→</code> 換幅（不跨函），<code>↑</code> <code>↓</code> 換函，<code>Esc</code> 關閉。</p>
 </footer>
@@ -360,8 +360,11 @@ function cnNum(n){
   if(n < 20) return '十' + CN_NUM[n - 10];
   return CN_NUM[Math.floor(n / 10)] + '十' + (n % 10 ? CN_NUM[n % 10] : '');
 }
-function funhao(zi, i){ return zi + cnNum(i); }
-function haoRange(f){ return f[2] > 1 ? funhao(f[1], 1) + '–' + funhao(f[1], f[2]) : funhao(f[1], 1); }
+const HAO_MULT = { '思': 2 };  // 「思」函一冊分兩幅：18 幅對應思一至思九，每函號兩幅
+function haoIdx(zi, i){ return Math.ceil(i / (HAO_MULT[zi] || 1)); }
+function funhao(zi, i){ return zi + cnNum(haoIdx(zi, i)); }
+function haoLabel(zi, i){ const m = HAO_MULT[zi] || 1; return m > 1 ? funhao(zi, i) + '·' + i : funhao(zi, i); }
+function haoRange(f){ const r = f[2] > 1 ? funhao(f[1], 1) + '–' + funhao(f[1], f[2]) : funhao(f[1], 1); const m = HAO_MULT[f[1]] || 1; return m > 1 ? r + '，每號 ' + m + ' 幅' : r; }
 function funMatch(f, q){
   if(!q) return true;
   if(f[1].includes(q) || String(f[0]).includes(q)) return true;
@@ -425,7 +428,7 @@ function renderGrid(){
   $('#grid').innerHTML = list.map(f => {
     const [seq, zi, cnt, mb, folder] = f;
     const chips = Array.from({length: cnt}, (_, i) =>
-      `<a href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${funhao(zi, i+1)}</a>`).join('');
+      `<a href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
     if(cnt === 0){
       return `<div class="card missing" id="fun-${seq}" data-seq="${seq}">
         <div class="top"><span class="zi-t">${esc(zi)}</span><span class="seq">第 ${String(seq).padStart(3,'0')} 函</span></div>
@@ -468,7 +471,7 @@ function renderTable(){
         <td colspan="4" style="color:#a99d86">此函缺佚</td></tr>`;
     }
     const links = Array.from({length: cnt}, (_, i) =>
-      `<a class="fig" href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${funhao(zi, i+1)}</a>`).join('');
+      `<a class="fig" href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
     return `<tr id="tfun-${seq}">
       <td>第 <b>${p4}</b> 函</td>
       <td class="z"><span class="zi">${esc(zi)}</span><span class="sub">函號 ${haoRange(f)} · 整幅長卷</span></td>
@@ -547,7 +550,7 @@ function openViewer(seq, start){
   if(V.seq !== seq) clearCache();
   V.seq = seq; V.imgs = th; V.idx = (start && start > 0 && start < th.length) ? start : 0;
   $('#vthumbs').innerHTML = th.map((_, i) =>
-    `<button class="vth" data-i="${i}" onclick="vGo(${i})" title="函號 ${funhao(f[1], i+1)} · 第 ${i+1} 幅">${funhao(f[1], i+1)}</button>`).join('');
+    `<button class="vth" data-i="${i}" onclick="vGo(${i})" title="函號 ${funhao(f[1], i+1)} · 第 ${i+1} 幅">${haoLabel(f[1], i+1)}</button>`).join('');
   vsMarkFun(seq);
   $('#viewer').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -588,7 +591,7 @@ function vGo(i){
   img.src = u;
   $('#vCount').textContent = (V.idx + 1) + ' / ' + V.imgs.length;
   const fv = FUNS.find(x => x[0] === V.seq);
-  if(fv) $('#vTitle').textContent = '第 ' + String(V.seq).padStart(4,'0') + ' 函 · ' + fv[1] + ' · ' + funhao(fv[1], V.idx + 1);
+  if(fv) $('#vTitle').textContent = '第 ' + String(V.seq).padStart(4,'0') + ' 函 · ' + fv[1] + ' · ' + funhao(fv[1], V.idx + 1) + ((HAO_MULT[fv[1]] || 1) > 1 ? '（第 ' + (V.idx + 1) + ' 幅）' : '');
   document.querySelectorAll('.vth').forEach(b => b.classList.toggle('on', +b.dataset.i === V.idx));
   const act = document.querySelector('.vth.on');
   if(act) act.scrollIntoView({block:'nearest', inline:'center'});
