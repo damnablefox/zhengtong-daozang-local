@@ -183,9 +183,13 @@ function zoneJump(val){
   if(isNaN(n)) n = zState.page;
   n = Math.min(Math.max(n, 1), zState.pages);
   zonePost({type:'zt-cmd', cmd:'page', n:n});
+  focusFrame();
 }
 function zonePost(msg){
   if(frame.contentWindow) frame.contentWindow.postMessage(msg, '*');
+}
+function focusFrame(){
+  try { frame.focus(); if(frame.contentWindow) frame.contentWindow.focus(); } catch(e){}
 }
 window.addEventListener('message', e => {
   const d = e.data || {};
@@ -212,11 +216,13 @@ zonePagerEl.addEventListener('click', e => {
   const b = e.target.closest('.zpg');
   if(!b || b.disabled) return;
   zonePost({type:'zt-cmd', cmd:'page', n:+b.dataset.n});
+  focusFrame();
 });
 zoneListEl.addEventListener('click', e => {
   const it = e.target.closest('[data-zt]');
   if(!it || it.disabled) return;
   zonePost({type:'zt-cmd', cmd:'item', v:+it.dataset.zt});
+  focusFrame();
 });
 
 const loading = document.getElementById('loading');
