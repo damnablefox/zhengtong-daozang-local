@@ -254,14 +254,14 @@
       <div>
         <h1>青島市博物館藏正統道藏</h1>
         <p class="sub">明正統十年（1445）內府刻版　·　萬曆二十七年（1599）敕賜嶗山太清宮</p>
-        <p class="sub2">青島市博物館鎮館之寶　·　第一批國家珍貴古籍名錄　·　現存最完整的明版《道藏》</p>
+        <p class="sub2">青島市博物館鎮館之寶　·　第一批國家珍貴古籍名錄　·　現存最完整的明版《正統道藏》</p>
         <div class="stats">
           <div class="stat"><b>478 <i style="font-style:normal;font-size:14px;color:#a99d86">/ 480</i></b><span>函　數</span></div>
           <div class="stat"><b>4,487</b><span>幅　影　像</span></div>
           <div class="stat"><b>57.8</b><span>GB　·　JPG</span></div>
           <div class="stat"><b>100%</b><span>完　整　率</span></div>
         </div>
-        <p class="intro">此部為明正統十年內府雕版、萬曆年間刷印之本，經「佛道之爭」後由神宗敕諭頒賜嶗山太清宮，四百餘年庋藏山中，故存世最為完整。全帙依<b>千字文</b>編次，自「天」字至「英」字，共 <b>480 函位</b>、實存 <b>478 函</b>（缺「知」「景」二函）、<b>4,487 幅</b>高清影像，總計約 <b>57.8 GB</b>。每幅為整冊展開之長卷掃描，可放大細讀。</p>
+        <p class="intro">此部為明正統十年內府雕版、萬曆年間刷印之本，經「佛道之爭」後由神宗敕諭頒賜嶗山太清宮，四百餘年庋藏山中，故存世最為完整。全帙依<b>千字文</b>編次，自「天」字至「英」字，原列 <b>480 函</b>、實存 <b>478 函</b>（缺「知」「景」二函）、<b>4,487 幅</b>高清影像，總計約 <b>57.8 GB</b>。每幅為整冊展開之長卷掃描，可放大細讀。</p>
       </div>
       <a class="seal" href="https://github.com/damnablefox/zhengtong-daozang-local" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang-local">青博<br>藏本</a>
     </div>
@@ -271,11 +271,11 @@
 <div class="toolbar">
   <div class="wrap toolbar-inner">
     <div class="tabs" id="tabs">
-      <button data-view="grid" class="on">函目索引</button>
-      <button data-view="fun">函次索引</button>
+      <button data-view="grid" class="on">函索引</button>
+      <button data-view="fun">函序索引</button>
       <button data-view="flat">幅次索引</button>
     </div>
-    <div class="search"><input id="q" type="search" placeholder="搜函目、函號或函序，如「天」「天一」「120」" autocomplete="off"></div>
+    <div class="search"><input id="q" type="search" placeholder="搜函、函卷編號或函序，如「天」「天一」「120」" autocomplete="off"></div>
   </div>
 </div>
 
@@ -289,7 +289,7 @@
   <div id="tableView" hidden>
     <div class="table-wrap">
       <table>
-        <thead><tr><th style="width:72px">函序</th><th style="width:216px">函目</th><th style="width:70px">幅數</th><th style="width:88px">體積</th><th>影像</th><th style="width:106px">操作</th></tr></thead>
+        <thead><tr><th style="width:72px">函序</th><th style="width:150px">函</th><th style="width:70px">幅數</th><th style="width:88px">體積</th><th>影像</th><th style="width:106px">操作</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
@@ -298,8 +298,8 @@
   <div id="flatView" hidden>
     <div class="table-wrap">
       <table>
-        <thead><tr><th style="width:72px">函序</th><th style="width:74px">函目</th><th>影像</th>
-        <th style="width:70px">函號</th><th style="width:132px">操作</th></tr></thead>
+        <thead><tr><th style="width:72px">函序</th><th style="width:56px">函</th><th>影像</th>
+        <th style="width:104px">函卷編號</th><th style="width:132px">操作</th></tr></thead>
         <tbody id="flatbody"></tbody>
       </table>
     </div>
@@ -308,24 +308,24 @@
 </main>
 
 <footer class="wrap">
-  <p><b class="k">來源</b>青島市博物館藏明正統十年內府刻版《道藏》，萬曆二十七年敕賜嶗山太清宮，為該館鎮館之寶，入選第一批國家珍貴古籍名錄。<a class="src" href="https://www.4dmodel.com/SuperTwoCustom/QingDao/#/text/24" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸青島市博物館所有，本頁僅作目錄索引與本地閱讀導航。</p>
-  <p><b class="k">結構</b>共 478 函（480 函位）、4,487 幅、57.79 GB；函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。除「思」函外，每函各幅依序對應一函號（函目加中文序數，如函目「天」十幅即函號「天一」至「天十」）；「思」函 18 幅實為思一至思九共九個函號，每函號兩幅。幅端可見帶圈或墨書函號標識。單幅為整冊展開長卷（例 23,674 × 720 像素，約 13–15 MB）；影像置於 <code>青岛藏正统道藏/道藏/</code>，路徑 <code>{函序4位}_{函目}/{函目}_{幅序4位}.jpg</code>。</p>
+  <p><b class="k">來源</b>青島市博物館藏明正統十年內府刻版《正統道藏》，萬曆二十七年敕賜嶗山太清宮，為該館鎮館之寶，入選第一批國家珍貴古籍名錄。<a class="src" href="https://www.4dmodel.com/SuperTwoCustom/QingDao/#/text/24" target="_blank" rel="noopener">原平台條目 ↗</a>　影像版權歸青島市博物館所有，本頁僅作目錄索引與本地閱讀導航。</p>
+  <p><b class="k">結構</b>實存 478 函（原列 480 函）、4,487 幅、57.79 GB；函序依千字文原位編為 0001–0480，館藏缺第 169「知」、第 201「景」二函，編號留空不補。除「思」函外，每函各幅依序對應一函卷編號（函加中文序數，如函「天」十幅即函卷編號「天一」至「天十」）；「思」函 18 幅實為思一至思九共九個函卷編號，每函卷編號對應兩幅。幅端可見帶圈或墨書函卷編號標識。單幅為整冊展開長卷（例 23,674 × 720 像素，約 13–15 MB）；影像置於 <code>青岛藏正统道藏/道藏/</code>，路徑 <code>{函序4位}_{函}/{函}_{幅序4位}.jpg</code>。</p>
   <p><b class="k">取用</b>本文件置於與 <code>青岛藏正统道藏/</code> 同級的位置即可直接開啟本地大圖；內置閱覽器可縮放、拖動，亦可「打開本幅」或「下載」。</p>
-  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。函次索引「閱覽全函」與函目表各幅按鈕均可開內置閱覽器；<code>←</code> <code>→</code> 換幅（不跨函），<code>↑</code> <code>↓</code> 換函，<code>Esc</code> 關閉。</p>
+  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。函序索引「閱覽全函」與函表各幅按鈕均可開內置閱覽器；<code>←</code> <code>→</code> 換幅（不跨函），<code>↑</code> <code>↓</code> 換函，<code>Esc</code> 關閉。</p>
 </footer>
 <div class="toast" id="toast"></div>
 <div class="viewer" id="viewer" hidden>
   <aside class="vside">
     <div class="vb">
       <div class="vbt"><a class="vmark" href="https://github.com/damnablefox/zhengtong-daozang-local" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang-local">博</a>青島市博物館</div>
-      <div class="vbs">478 函（480 函位）· 4,487 幅<br>整函經折裝長卷</div>
+      <div class="vbs">478 函（原列 480 函）· 4,487 幅<br>整函經折裝長卷</div>
     </div>
     <div class="vnav">
       <div class="vs-k">來源</div>
       <div class="vs-v">敕賜嶗山太清宮<br><span class="vsm">4dmodel.com</span></div>
     </div>
     <div class="vs-fbox">
-      <div class="vs-k">千字文函目</div>
+      <div class="vs-k">千字文函</div>
       <div class="vs-funs" id="vsFuns"></div>
     </div>
     <div class="vf">← → 換幅　↑ ↓ 換函<br>滾輪縮放　拖動平移<br>Esc 關閉</div>
@@ -360,7 +360,7 @@ function cnNum(n){
   if(n < 20) return '十' + CN_NUM[n - 10];
   return CN_NUM[Math.floor(n / 10)] + '十' + (n % 10 ? CN_NUM[n % 10] : '');
 }
-const HAO_MULT = { '思': 2 };  // 「思」函一冊分兩幅：18 幅對應思一至思九，每函號兩幅
+const HAO_MULT = { '思': 2 };  // 「思」函一冊分兩幅：18 幅對應思一至思九，每函卷編號對應兩幅
 function haoIdx(zi, i){ return Math.ceil(i / (HAO_MULT[zi] || 1)); }
 function funhao(zi, i){ return zi + cnNum(haoIdx(zi, i)); }
 function haoLabel(zi, i){ const m = HAO_MULT[zi] || 1; return m > 1 ? funhao(zi, i) + '·' + i : funhao(zi, i); }
@@ -424,11 +424,11 @@ document.querySelectorAll('#strip a').forEach(a => {
 function renderGrid(){
   const q = state.q.trim();
   const list = FUNS.filter(f => funMatch(f, q));
-  $('#hint').innerHTML = `共 <b>${list.length}</b> 函位${q?`（「${esc(q)}」）`:''}，點擊卡片展開各幅函號`;
+  $('#hint').innerHTML = `共 <b>${list.length}</b> 函${q?`（「${esc(q)}」）`:''}，點擊卡片展開各幅函卷編號`;
   $('#grid').innerHTML = list.map(f => {
     const [seq, zi, cnt, mb, folder] = f;
     const chips = Array.from({length: cnt}, (_, i) =>
-      `<a href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
+      `<a href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函卷編號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
     if(cnt === 0){
       return `<div class="card missing" id="fun-${seq}" data-seq="${seq}">
         <div class="top"><span class="zi-t">${esc(zi)}</span><span class="seq">第 ${String(seq).padStart(3,'0')} 函</span></div>
@@ -436,7 +436,7 @@ function renderGrid(){
     }
     if(state.open === seq){
       return `<div class="detail" id="fun-${seq}" onclick="event.stopPropagation()">
-        <h4 style="cursor:pointer" title="點擊收起" onclick="toggleCard(${seq})">${esc(zi)}　<span>第 ${String(seq).padStart(3,'0')} 函 · ${cnt} 幅（函號 ${haoRange(f)}）· ${mb.toFixed(1)} MB</span></h4>
+        <h4 style="cursor:pointer" title="點擊收起" onclick="toggleCard(${seq})">${esc(zi)}　<span>第 ${String(seq).padStart(3,'0')} 函 · ${cnt} 幅（函卷編號 ${haoRange(f)}）· ${mb.toFixed(1)} MB</span></h4>
         <div class="fu-chips">${chips}</div></div>`;
     }
     return `<div class="card" id="fun-${seq}" data-seq="${seq}">
@@ -461,7 +461,7 @@ function renderTable(){
   const pages = Math.max(1, Math.ceil(list.length/PER));
   if(state.funPage > pages) state.funPage = pages;
   const slice = list.slice((state.funPage-1)*PER, state.funPage*PER);
-  $('#hint').innerHTML = `共 <b>${list.length}</b> 函${q?`（「${esc(q)}」）`:''}　·　第 ${state.funPage} / ${pages} 頁　·　點函號即開該幅原圖`;
+  $('#hint').innerHTML = `共 <b>${list.length}</b> 函${q?`（「${esc(q)}」）`:''}　·　第 ${state.funPage} / ${pages} 頁　·　點函卷編號即開該幅原圖`;
   $('#tbody').innerHTML = slice.map(f => {
     const [seq, zi, cnt, mb] = f;
     const p4 = String(seq).padStart(4,'0');
@@ -471,10 +471,10 @@ function renderTable(){
         <td colspan="4" style="color:#a99d86">此函缺佚</td></tr>`;
     }
     const links = Array.from({length: cnt}, (_, i) =>
-      `<a class="fig" href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
+      `<a class="fig" href="#" onclick="event.preventDefault();openViewer(${seq},${i})" title="函卷編號 ${funhao(zi, i+1)} · 第 ${i+1} 幅">${haoLabel(zi, i+1)}</a>`).join('');
     return `<tr id="tfun-${seq}">
       <td>第 <b>${p4}</b> 函</td>
-      <td class="z"><span class="zi">${esc(zi)}</span><span class="sub">函號 ${haoRange(f)} · 整幅長卷</span></td>
+      <td class="z"><span class="zi">${esc(zi)}</span><span class="sub">函卷編號 ${haoRange(f)} · 整幅長卷</span></td>
       <td>${cnt} 幅</td>
       <td>${mb.toFixed(1)} MB</td>
       <td class="figs">${links}</td>
@@ -490,7 +490,7 @@ function renderFlat(){
   const pages = Math.max(1, Math.ceil(list.length/PER));
   if(state.flatPage > pages) state.flatPage = pages;
   const slice = list.slice((state.flatPage-1)*PER, state.flatPage*PER);
-  $('#hint').innerHTML = `共 <b>${list.length.toLocaleString()}</b> 幅${q?`（「${esc(q)}」）`:''}　·　第 ${state.flatPage} / ${pages} 頁　·　每幅對應一函號　·　點「閱覽」用內置閱覽器，「下載」存原圖`;
+  $('#hint').innerHTML = `共 <b>${list.length.toLocaleString()}</b> 幅${q?`（「${esc(q)}」）`:''}　·　第 ${state.flatPage} / ${pages} 頁　·　每幅對應一函卷編號　·　點「閱覽」用內置閱覽器，「下載」存原圖`;
   $('#flatbody').innerHTML = slice.map(r => {
     const u = BASE + r[3];
     return `<tr${r[2] === 1 ? ` id="ffun-${r[0]}"` : ''}>
@@ -550,7 +550,7 @@ function openViewer(seq, start){
   if(V.seq !== seq) clearCache();
   V.seq = seq; V.imgs = th; V.idx = (start && start > 0 && start < th.length) ? start : 0;
   $('#vthumbs').innerHTML = th.map((_, i) =>
-    `<button class="vth" data-i="${i}" onclick="vGo(${i})" title="函號 ${funhao(f[1], i+1)} · 第 ${i+1} 幅">${haoLabel(f[1], i+1)}</button>`).join('');
+    `<button class="vth" data-i="${i}" onclick="vGo(${i})" title="函卷編號 ${funhao(f[1], i+1)} · 第 ${i+1} 幅">${haoLabel(f[1], i+1)}</button>`).join('');
   vsMarkFun(seq);
   $('#viewer').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -558,14 +558,14 @@ function openViewer(seq, start){
   ztSend();
 }
 
-/* ── 合覽聯動：把千字文函目推送給外殼 ── */
+/* ── 合覽聯動：把千字文函推送給外殼 ── */
 const ZT = { coll:'qd', on:(window.parent !== window) };
 function ztSend(){
   if(!ZT.on) return;
   const box = document.getElementById('vsFuns');
   if(!box) return;
   try {
-    window.parent.postMessage({ type:'zt-zone', coll:ZT.coll, title:'千字文函目',
+    window.parent.postMessage({ type:'zt-zone', coll:ZT.coll, title:'千字文函',
       page:1, pages:0, grid:true, html:box.innerHTML }, '*');
   } catch(e){}
 }
@@ -600,7 +600,7 @@ function vGo(i){
   preloadFig(V.idx - 1);
   preloadFig(V.idx + 1);
 }
-/* ── 側欄千字文函目表 ── */
+/* ── 側欄千字文函表 ── */
 function renderVsFuns(){
   const box = $('#vsFuns');
   if(!box) return;
@@ -608,7 +608,7 @@ function renderVsFuns(){
     const miss = !f[2];
     const no = String(f[0]).padStart(4,'0');
     return '<button class="vfun' + (miss ? ' off' : '') + '" type="button" data-f="' + f[0] + '"'
-      + (miss ? ' disabled' : '') + ' title="第 ' + no + ' 函 · ' + (miss ? '原缺' : '函號 ' + haoRange(f) + ' · ' + f[2] + ' 幅') + '"'
+      + (miss ? ' disabled' : '') + ' title="第 ' + no + ' 函 · ' + (miss ? '原缺' : '函卷編號 ' + haoRange(f) + ' · ' + f[2] + ' 幅') + '"'
       + ' data-zt="' + f[0] + '" onclick="openViewer(' + f[0] + ')">' + f[1] + '</button>';
   }).join('');
 }

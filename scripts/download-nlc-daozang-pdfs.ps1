@@ -4,14 +4,14 @@
     中国国家图书馆《正统道藏》高清 PDF 批量下载（PowerShell 7）。
 
 .DESCRIPTION
-    读取同目录 nlc-volumes.csv（由国图页内嵌数据生成，4,752 册，含书、册次、对象号、bid），
+    读取同目录 nlc-volumes.csv（由国图页内嵌数据生成，4,752 册，含书别、册次、对象号、bid），
     逐册从 read.nlc.cn 取 token 并下载 PDF 到上一级目录：
         国图藏正统道藏/道藏/第0001册_SBGJ00145_00001.pdf
         国图藏正统道藏/續道藏/第0001册_SBGJ12036_00001.pdf
     已存在且大于 10 KB 的 PDF 自动跳过（断点续传）。
 
 .PARAMETER Book
-    要下载的书：all（默认）、道藏、續道藏。
+    要下载的书别：all（默认）、正统道藏、万历续道藏。
 
 .PARAMETER Throttle
     并发数，默认 3。
@@ -28,13 +28,13 @@
 
 .EXAMPLE
     pwsh -File scripts/download-nlc-daozang-pdfs.ps1
-    pwsh -File scripts/download-nlc-daozang-pdfs.ps1 -Book 續道藏 -Throttle 4
+    pwsh -File scripts/download-nlc-daozang-pdfs.ps1 -Book 万历续道藏 -Throttle 4
     pwsh -File scripts/download-nlc-daozang-pdfs.ps1 -Max 20
-    pwsh -File scripts/download-nlc-daozang-pdfs.ps1 -Book 道藏 -DryRun
+    pwsh -File scripts/download-nlc-daozang-pdfs.ps1 -Book 正统道藏 -DryRun
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('all', '道藏', '續道藏')]
+    [ValidateSet('all', '正统道藏', '万历续道藏')]
     [string]$Book = 'all',
     [int]$Throttle = 3,
     [int]$Max = 0,
@@ -61,26 +61,27 @@ if (-not (Test-Path -LiteralPath $csv))  { throw "找不到清单：$csv" }
 if (-not (Test-Path -LiteralPath $root)) { throw "找不到影像目录：$root" }
 
 $rows = Import-Csv -LiteralPath $csv -Encoding utf8
-if ($Book -ne 'all') { $rows = $rows | Where-Object { $_.'书' -eq $Book } }
+if ($Book -ne 'all') { $rows = $rows | Where-Object { $_.'书别' -eq $Book } }
 $rows = @($rows)
 if ($Max -gt 0) { $rows = @($rows | Select-Object -First $Max) }
 
 # 断点续传：已存在且大于 10 KB 的 PDF 视为已完成
 $done = @{}
-foreach ($b in @('道藏', '續道藏')) {
-    $dir = Join-Path $root $b
+foreach ($b in @('正统道藏', '万历续道藏')) {
+    $dirBook = if ($b -eq '正统道藏') { '道藏' } else { '續道藏' }
+    $dir = Join-Path $root $dirBook
     Get-ChildItem -LiteralPath $dir -Filter '第*册_*.pdf' -File -ErrorAction SilentlyContinue |
         Where-Object { $_.Length -gt 10240 } |
         ForEach-Object { $done["$b|$($_.Name.Substring(0, 6))"] = $true }
 }
-$todo = @($rows | Where-Object { -not $done["$($_.'书')|$('第{0:D4}册' -f [int]$_.'册次')"] })
+$todo = @($rows | Where-Object { -not $done["$($_.'书别')|$('第{0:D4}册' -f [int]$_.'册次')"] })
 
 Write-Host ("待下载 {0} 册（范围共 {1} 册，并发 {2}）" -f $todo.Count, $rows.Count, $Throttle)
 if ($todo.Count -eq 0) { Write-Host '全部已存在，无需下载。'; return }
 
 if ($DryRun) {
     $todo | Select-Object -First ([Math]::Min(10, $todo.Count)) | ForEach-Object {
-        "  {0} 第{1:D4}册 bid={2} 对象号={3}" -f $_.'书', [int]$_.'册次', $_.bid, $_.'对象号'
+        "  {0} 第{1:D4}册 bid={2} 对象号={3}" -f $_.'书别', [int]$_.'册次', $_.bid, $_.'对象号'
     }
     Write-Host '（-DryRun：只列出，不下载）'
     return
@@ -106,8 +107,9 @@ $results = $todo | ForEach-Object -ThrottleLimit $Throttle -Parallel {
 
     $bid = [string]$r.bid
     $vol = [int]$r.'册次'
-    $book = $r.'书'
-    $dir = Join-Path $root $book
+    $book = $r.'书别'
+    $dirBook = if ($book -eq '正统道藏') { '道藏' } else { '續道藏' }
+    $dir = Join-Path $root $dirBook
 
     $hdr = @()
     if ($useCookie) { $hdr = @('-H', "Cookie: $Cookie") }
@@ -119,7 +121,7 @@ $results = $todo | ForEach-Object -ThrottleLimit $Throttle -Parallel {
     $pdf = [regex]::Match($s, "pdfname= '([^']*)'").Groups[1].Value
 
     if (-not $tk) {
-        $res = [pscustomobject]@{ 书 = $book; 册次 = $vol; bid = $bid; 结果 = '取token失败'; 大小 = 0; 文件 = '' }
+        $res = [pscustomobject]@{ 书别 = $book; 册次 = $vol; bid = $bid; 结果 = '取token失败'; 大小 = 0; 文件 = '' }
         try { [IO.File]::AppendAllText($progressLog, ("{0} 第{1:D4}册 取token失败`r`n" -f $book, $vol), $utf8) } catch { }
         return $res
     }
@@ -141,10 +143,10 @@ $results = $todo | ForEach-Object -ThrottleLimit $Throttle -Parallel {
     }
     if ($isPdf) {
         Move-Item -LiteralPath $tmp -Destination $file -Force
-        $res = [pscustomobject]@{ 书 = $book; 册次 = $vol; bid = $bid; 结果 = 'OK'; 大小 = $len; 文件 = (Split-Path -Path $file -Leaf) }
+        $res = [pscustomobject]@{ 书别 = $book; 册次 = $vol; bid = $bid; 结果 = 'OK'; 大小 = $len; 文件 = (Split-Path -Path $file -Leaf) }
     } else {
         if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
-        $res = [pscustomobject]@{ 书 = $book; 册次 = $vol; bid = $bid; 结果 = "失败(size=$len)"; 大小 = 0; 文件 = '' }
+        $res = [pscustomobject]@{ 书别 = $book; 册次 = $vol; bid = $bid; 结果 = "失败(size=$len)"; 大小 = 0; 文件 = '' }
     }
 
     try {
@@ -161,7 +163,7 @@ $sum = ($ok | Measure-Object -Property 大小 -Sum).Sum
 Write-Host ("完成 {0} 册 / 失败 {1} 册，合计 {2:N2} GB，用时 {3:N1} 分钟" -f $ok.Count, $bad.Count, ($sum / 1GB), $sw.Elapsed.TotalMinutes)
 if ($bad.Count -gt 0) {
     $log = Join-Path $PSScriptRoot '_失败清单-nlc.txt'
-    $lines = @($bad | ForEach-Object { "{0} 第{1:D4}册 bid={2} {3}" -f $_.'书', [int]$_.册次, $_.bid, $_.结果 })
+    $lines = @($bad | ForEach-Object { "{0} 第{1:D4}册 bid={2} {3}" -f $_.'书别', [int]$_.册次, $_.bid, $_.结果 })
     [IO.File]::AppendAllLines($log, [string[]]$lines, $utf8)
     Write-Host "失败明细见 $log"
     $bad | Select-Object -First 10 | Format-Table -AutoSize | Out-String | Write-Host
