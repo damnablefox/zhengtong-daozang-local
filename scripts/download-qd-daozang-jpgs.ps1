@@ -4,7 +4,7 @@
     青岛市博物馆《正统道藏》高清 JPG 批量下载（PowerShell 7）。
 
 .DESCRIPTION
-    读取同目录 qingdao-figures.csv（4,487 幅，由青岛页内嵌数据与官方影像直链生成），
+    读取同目录 qingdao-figures.csv（4,487 幅，由青岛页内嵌数据与馆方影像直链生成），
     下载到上一级目录：
         青岛藏正统道藏/道藏/0001_天/天_0001.jpg
         ……
@@ -17,7 +17,7 @@
     最多处理前 N 幅（0 = 全部）。
 
 .PARAMETER Fun
-    只处理指定函序（1–480，例如 -Fun 480），0 = 全部。缺函 169（知）、201（景）无影像。
+    只处理指定千字文序（1–480，例如 -Fun 480），0 = 全部。缺函 169（知）、201（景）无影像。
 
 .PARAMETER Force
     已存在也重新下载。
@@ -58,7 +58,7 @@ if (-not (Test-Path -LiteralPath $csv))  { throw "找不到清单：$csv" }
 if (-not (Test-Path -LiteralPath $root)) { throw "找不到影像目录：$root" }
 
 $rows = Import-Csv -LiteralPath $csv -Encoding utf8
-if ($Fun -gt 0) { $rows = $rows | Where-Object { [int]$_.'函序' -eq $Fun } }
+if ($Fun -gt 0) { $rows = $rows | Where-Object { [int]$_.'千字文序' -eq $Fun } }
 $rows = @($rows)
 if ($Max -gt 0) { $rows = @($rows | Select-Object -First $Max) }
 
@@ -76,7 +76,7 @@ if ($todo.Count -eq 0) { Write-Host '全部已存在，无需下载。'; return 
 
 if ($DryRun) {
     $todo | Select-Object -First ([Math]::Min(10, $todo.Count)) | ForEach-Object {
-        "  第{0}函 {1} 第{2}幅 → {3}" -f $_.'函序', $_.'函', $_.'幅序', $_.'相对路径'
+        "  第{0}函 {1} 第{2}幅 → {3}" -f $_.'千字文序', $_.'函', $_.'幅序', $_.'相对路径'
     }
     Write-Host '（-DryRun：只列出，不下载）'
     return
@@ -121,9 +121,9 @@ $results = $todo | ForEach-Object -ThrottleLimit $Throttle -Parallel {
 
     if ($ok) {
         Move-Item -LiteralPath $tmp -Destination $file -Force
-        $res = [pscustomobject]@{ 函序 = $r.'函序'; 函 = $r.'函'; 幅序 = $r.'幅序'; 结果 = 'OK'; 大小 = $len; 相对路径 = $rel }
+        $res = [pscustomobject]@{ 千字文序 = $r.'千字文序'; 函 = $r.'函'; 幅序 = $r.'幅序'; 结果 = 'OK'; 大小 = $len; 相对路径 = $rel }
     } else {
-        $res = [pscustomobject]@{ 函序 = $r.'函序'; 函 = $r.'函'; 幅序 = $r.'幅序'; 结果 = "失败(size=$len)"; 大小 = 0; 相对路径 = $rel }
+        $res = [pscustomobject]@{ 千字文序 = $r.'千字文序'; 函 = $r.'函'; 幅序 = $r.'幅序'; 结果 = "失败(size=$len)"; 大小 = 0; 相对路径 = $rel }
     }
 
     try {
@@ -140,7 +140,7 @@ $sum = ($ok | Measure-Object -Property 大小 -Sum).Sum
 Write-Host ("完成 {0} 幅 / 失败 {1} 幅，合计 {2:N2} GB，用时 {3:N1} 分钟" -f $ok.Count, $bad.Count, ($sum / 1GB), $sw.Elapsed.TotalMinutes)
 if ($bad.Count -gt 0) {
     $log = Join-Path $PSScriptRoot '_失败清单-qd.txt'
-    $lines = @($bad | ForEach-Object { "第{0}函 {1} 第{2}幅 {3} → {4}" -f $_.'函序', $_.'函', $_.'幅序', $_.'结果', $_.'相对路径' })
+    $lines = @($bad | ForEach-Object { "第{0}函 {1} 第{2}幅 {3} → {4}" -f $_.'千字文序', $_.'函', $_.'幅序', $_.'结果', $_.'相对路径' })
     [IO.File]::AppendAllLines($log, [string[]]$lines, $utf8)
     Write-Host "失败明细见 $log"
     $bad | Select-Object -First 10 | Format-Table -AutoSize | Out-String | Write-Host
