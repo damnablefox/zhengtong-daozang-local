@@ -1360,6 +1360,12 @@ window.addEventListener('message', e => {
   else if(d.type === 'zt-nav-open' && d.coll === 'qd' && d.key != null){ const p = svQdPayload(d.key, 0); if(p) svPost(p); }
 });
 
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if(window.self === window.top) return;
+  if(d.type === 'zt-open-first' && d.coll === 'qd'){ const f = FUNS.find(x => x[2] > 0); if(f){ const p = svQdPayload(f[0], 0); if(p) svPost(p); } }
+});
+
 function rvOpenContext(ctx){
   try{
     const han = String(ctx && ctx.han || '').trim();

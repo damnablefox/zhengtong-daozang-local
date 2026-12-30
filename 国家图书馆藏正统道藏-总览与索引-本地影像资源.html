@@ -1753,6 +1753,12 @@ window.addEventListener('message', e => {
   else if(d.type === 'zt-nav-open' && d.coll === 'nlc' && d.key){ const r = ROWS.find(x => x[0] === d.key.b && x[1] === d.key.v); if(r) svPost(svNlcPayload(r)); }
 });
 
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if(window.self === window.top) return;
+  if(d.type === 'zt-open-first' && d.coll === 'nlc'){ if(ROWS.length) svPost(svNlcPayload(ROWS[0])); }
+});
+
 function rvOpenContext(ctx){
   try{
     const han = String(ctx && ctx.han || '').trim();
