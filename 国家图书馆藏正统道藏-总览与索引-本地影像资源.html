@@ -237,6 +237,13 @@
   .pvstage iframe{width:100%;height:100%;border:0;display:block;background:#525659}
   .pvstage canvas{display:block;margin:12px auto;background:#fff;box-shadow:0 4px 26px rgba(0,0,0,.5)}
   .pvstage [hidden]{display:none!important}
+  .pvstage .pv-grid{display:flex;flex-direction:column;align-items:flex-end;gap:26px;width:max-content;margin:0 auto}
+  .pvstage .pv-row{display:flex;flex-direction:row;direction:rtl;align-items:flex-start;gap:14px;flex:0 0 auto}
+  .pvstage .pv-cell{position:relative;flex:0 0 auto;background:#fff;box-shadow:0 4px 26px rgba(0,0,0,.5);line-height:0;direction:ltr}
+  .pvstage .pv-cell canvas{display:block;width:100%;height:100%;margin:0;box-shadow:none}
+  .pvstage .pv-cell.on{outline:2px solid var(--gl-accent);outline-offset:2px}
+  .pvstage .pv-no{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:10px;color:var(--gl-txt-3);line-height:1;white-space:nowrap}
+  .pv-cols-custom{width:52px;padding:0 6px;text-align:center}
   .pvnote{display:none;align-items:center;gap:10px;padding:8px 16px;background:rgba(217,164,65,.12);border-bottom:1px solid rgba(217,164,65,.3);font-size:12.5px;color:#d9a441}
   .pvnote.show{display:flex}
   .vthumbs{flex:0 0 auto;display:flex;gap:4px;padding:8px 14px;overflow-x:auto;background:rgba(255,255,255,.05);border-top:1px solid rgba(255,255,255,.12)}
@@ -766,7 +773,7 @@
           <div class="stat"><b>1,451</b><span>經　目　數</span></div>
           <div class="stat"><b>510 <i style="font-style:normal;font-size:14px;color:#a99d86">/ 512</i></b><span>函　目　數</span></div>
         </div>
-        <p class="intro">本庫收錄中國國家圖書館藏明正統十年內府刻本《正統道藏》與明萬曆刻本《萬曆續道藏》，合計 <b>4,752 冊</b>、<b>199,359 頁</b>。此版以<b>本地 PDF</b> 閱覽，影像置於同級目錄 <code>国图藏正统道藏/</code> 下的 <code>道藏/</code>、<code>續道藏/</code>；首次開啟請於閱覽器授權該目錄，其後即可離線直讀、單頁翻閱。</p>
+        <p class="intro">本庫收錄中國國家圖書館藏明正統十年內府刻本《正統道藏》與明萬曆刻本《萬曆續道藏》，合計 <b>4,752 冊</b>、<b>199,359 頁</b>。此版以<b>本地 PDF</b> 閱覽，影像置於同級目錄 <code>国图藏正统道藏/</code> 下的 <code>道藏/</code>、<code>續道藏/</code>；首次開啟請於閱覽器授權該目錄，其後即可離線直讀，單頁或多頁同屏翻閱。</p>
       </div>
       <a class="seal" href="https://github.com/damnablefox/zhengtong-daozang-local" target="_blank" rel="noopener" title="GitHub 倉庫：damnablefox/zhengtong-daozang-local">國圖<br>藏本</a>
     </div>
@@ -800,8 +807,8 @@
 <footer class="wrap">
   <p><b class="k">來源</b>中國國家圖書館「中華古籍資源庫 · 數字古籍」藏明正統十年內府刻本《正統道藏》（善本書號 02607）與明萬曆刻本《萬曆續道藏》（02608）。<a class="src" href="http://read.nlc.cn/allSearch/searchDetail?searchType=all&showType=1&indexName=data_892&fid=411999005947" target="_blank" rel="noopener">館方條目 ↗</a>　影像版權歸中國國家圖書館所有，本頁僅作目錄索引與本地閱讀導航。</p>
   <p><b class="k">結構</b>全帙 4,752 冊：善本 02607《正統道藏》4,568 冊（187,883 頁），02608《萬曆續道藏》184 冊（11,476 頁），合計 199,359 頁。影像置於 <code>国图藏正统道藏/道藏/</code>、<code>国图藏正统道藏/續道藏/</code>，每冊一份 PDF，按 <code>第{冊次4位}册_{對象號}.pdf</code> 命名，對應一個館方對象號（<code>SBGJ</code> 起首）與 <code>bid</code>；內嵌 JPEG2000 單頁影像（1280×3688 或 2560×3680）。</p>
-  <p><b class="k">取用</b>本文件置於與 <code>国图藏正统道藏/</code> 同級的位置，點冊次索引各行「本地閱覽」即可開啟內置 PDF.js 閱覽器。瀏覽器不允許網頁憑路徑讀取本地檔案，首次使用須點控制條「本機檔案」，選擇 <code>国图藏正统道藏/</code> 或其上級目錄（須能涵蓋 <code>道藏/</code> 與 <code>續道藏/</code>）；授權後即為嚴格單頁顯示。資料夾會被記住，重開頁面只需點一次「恢復授權」。</p>
-  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。閱覽器內以 <code>←</code>／<code>A</code>、<code>→</code>／<code>D</code> 翻頁，<code>↑</code>／<code>W</code>、<code>↓</code>／<code>S</code> 換冊，<code>Home</code>／<code>End</code> 首末頁，<code>+</code>／<code>-</code> 縮放，滾輪縮放、拖動平移，<code>Esc</code> 關閉。</p>
+  <p><b class="k">取用</b>本文件置於與 <code>国图藏正统道藏/</code> 同級的位置，點冊次索引各行「本地閱覽」即可開啟內置 PDF.js 閱覽器。瀏覽器不允許網頁憑路徑讀取本地檔案，首次使用須點控制條「本機檔案」，選擇 <code>国图藏正统道藏/</code> 或其上級目錄（須能涵蓋 <code>道藏/</code> 與 <code>續道藏/</code>）；授權後預設單頁顯示，可於頂欄切換 2／3／4／6／8 頁或自訂 1–16 頁同屏。資料夾會被記住，重開頁面只需點一次「恢復授權」。</p>
+  <p><b class="k">用法</b>快捷鍵 <code>/</code> 聚焦搜索，<code>Esc</code> 清空。閱覽器內以 <code>←</code>／<code>A</code>、<code>→</code>／<code>D</code> 翻頁（多頁同屏時以整屏為單位），<code>↑</code>／<code>W</code>、<code>↓</code>／<code>S</code> 換冊，<code>Home</code>／<code>End</code> 首末頁，<code>+</code>／<code>-</code> 縮放，滾輪縮放、拖動平移，<code>Esc</code> 關閉。</p>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -817,13 +824,22 @@
     </div>
     <div class="vacts">
       <span class="vc pvnum">
-        <button class="vbtn" type="button" onclick="pvGo(PV.page-1)" title="上一頁">‹</button>
+        <button class="vbtn" type="button" onclick="pvStep(-1)" title="上一項">‹</button>
         <input id="pvPage" type="text" inputmode="numeric" value="1" onkeydown="if(event.key==='Enter'){event.preventDefault();pvGo(parseInt(this.value,10)||1)}"> <span style="color:#6f7a86">/</span> <b id="pvCount">1</b>
-        <button class="vbtn" type="button" onclick="pvGo(PV.page+1)" title="下一頁">›</button>
+        <button class="vbtn" type="button" onclick="pvStep(1)" title="下一項">›</button>
       </span>
-      <button class="vbtn" type="button" onclick="pvFit('page')">整頁</button>
-      <button class="vbtn" type="button" onclick="pvFit('width')">寬度</button>
-      <button class="vbtn" type="button" id="pvDirBtn" onclick="pvAskDir()" title="選擇本機資料夾，直接以單頁模式閱覽（無需瀏覽器啟動參數）">本機檔案</button>
+      <button class="vbtn" type="button" onclick="pvFit('width')">適合寬度</button>
+      <select id="pvCols" class="vsel" hidden title="PDF 每屏顯示頁數" onchange="pvColsChange(this)">
+        <option value="1">單頁</option>
+        <option value="2">2 頁</option>
+        <option value="3">3 頁</option>
+        <option value="4">4 頁</option>
+        <option value="6">6 頁</option>
+        <option value="8">8 頁</option>
+        <option value="custom">自訂</option>
+      </select>
+      <input id="pvColsCustom" class="vsel pv-cols-custom" type="number" min="1" max="16" value="4" title="自訂每屏頁數（1–16）" hidden onkeydown="if(event.key==='Escape'){event.stopPropagation();this.blur();return;} if(event.key==='Enter'){event.preventDefault();setPvCols(this.value);this.blur()}" onchange="setPvCols(this.value)" onblur="if(!this.hidden) setPvCols(this.value)">
+      <button class="vbtn" type="button" id="pvDirBtn" onclick="pvAskDir()" title="選擇本機資料夾，直接以 PDF.js 閱覽（無需瀏覽器啟動參數）">本機檔案</button>
       <a class="vbtn" id="pvTab" href="#" target="_blank" rel="noopener">新視窗開啟 ↗</a>
       <button class="vbtn rv-panel-toggle" type="button" onclick="toggleViewerPanel()">調校</button>
       <button class="vbtn" type="button" onclick="pvClose()">關閉</button>
@@ -843,12 +859,12 @@
     </dl>
   </aside>
   <section class="vmain">
-    <div class="pvnote" id="pvNote">瀏覽器禁止頁面直接讀取本地 PDF，暫用內置引擎（只能連續多頁滾動）。點「本機檔案」選擇本資料夾，即可切換為嚴格單頁閱覽。<button class="vbtn" type="button" onclick="pvAskDir()">選擇本機資料夾</button></div>
+    <div class="pvnote" id="pvNote">瀏覽器禁止頁面直接讀取本地 PDF，暫用內置引擎（只能連續多頁滾動）。點「本機檔案」選擇本資料夾，即可切換為 PDF.js 閱覽（可選單頁或多頁同屏）。<button class="vbtn" type="button" onclick="pvAskDir()">選擇本機資料夾</button></div>
     <div class="vstage-wrap">
       <div class="vtag"><i></i><span id="rvTag">—</span></div>
-      <button class="vnavbtn prev" type="button" onclick="pvGo(PV.page-1)" title="上一頁">‹</button>
-      <div class="pvstage" id="pvStage"><canvas id="pvCanvas" hidden></canvas><iframe id="pvFrame" title="PDF 閱覽"></iframe></div>
-      <button class="vnavbtn next" type="button" onclick="pvGo(PV.page+1)" title="下一頁">›</button>
+      <button class="vnavbtn prev" type="button" onclick="pvStep(-1)" title="上一項">‹</button>
+      <div class="pvstage" id="pvStage"><canvas id="pvCanvas" hidden></canvas><div id="pvGrid" class="pv-grid" hidden></div><iframe id="pvFrame" title="PDF 閱覽"></iframe></div>
+      <button class="vnavbtn next" type="button" onclick="pvStep(1)" title="下一項">›</button>
       <div class="vhud">
         <button type="button" onclick="pvZoom(-20)" title="縮小">−</button>
         <span class="val" id="pvZoom" title="縮放比例（相對「整頁」100%）">100%</span>
@@ -868,7 +884,7 @@
         <div class="coll-item" data-coll="keio"><span class="coll-seal">日</span><div class="coll-txt"><b>日本宮內廳書陵部</b><em>日本藏本 · 4,139 帖</em></div><i class="coll-cur">當前</i></div>
       </div>
       <div class="card-h"><i class="dash"></i><h2>藏本介紹</h2><span class="en">ABOUT</span></div>
-      <div class="coll-intro">本庫收錄中國國家圖書館藏明正統十年內府刻本《正統道藏》與明萬曆刻本《萬曆續道藏》，合計 <b>4,752 冊</b>、<b>199,359 頁</b>。此版以<b>本地 PDF</b> 閱覽，影像置於同級目錄 <code>国图藏正统道藏/</code> 下的 <code>道藏/</code>、<code>續道藏/</code>；首次開啟請於閱覽器授權該目錄，其後即可離線直讀、單頁翻閱。</div>
+      <div class="coll-intro">本庫收錄中國國家圖書館藏明正統十年內府刻本《正統道藏》與明萬曆刻本《萬曆續道藏》，合計 <b>4,752 冊</b>、<b>199,359 頁</b>。此版以<b>本地 PDF</b> 閱覽，影像置於同級目錄 <code>国图藏正统道藏/</code> 下的 <code>道藏/</code>、<code>續道藏/</code>；首次開啟請於閱覽器授權該目錄，其後即可離線直讀，單頁或多頁同屏翻閱。</div>
     </div>
   </aside>
   <footer class="vfoot">
@@ -1185,8 +1201,9 @@ document.addEventListener('click', e => {
 });
 renderVol();
 
-/* ── 內置 PDF 閱覽器：PDF.js（带参数时可单页锁定）／iframe 降级 ── */
-const PV = { r:null, page:1, pages:1, fit:'page', zoom:1, curScale:1, pageScale:1, doc:null, task:null, path:'', mode:'iframe', direct:null };
+/* ── 內置 PDF 閱覽器：PDF.js 單頁／多頁同屏／iframe 降級 ── */
+const PV = { r:null, page:1, pages:1, fit:'page', zoom:1, curScale:1, pageScale:1, doc:null, task:null, multiTasks:[], cols:1, path:'', mode:'iframe', direct:null };
+try { const pc = parseInt(localStorage.getItem('dz-pdf-cols') || '1', 10); if(pc >= 1 && pc <= 16) PV.cols = pc; } catch(e){}
 const PVF = { map:null, n:0 };
 const PVH = { dir:null, perm:'prompt' };
 let pvSeq = 0;
@@ -1310,7 +1327,7 @@ function pvPickDir(input){
     if(/\.pdf$/i.test(f.name)){ map.set(f.name, f); n++; }
   }
   PVF.map = map; PVF.n = n;
-  toast(n ? '已載入 ' + n + ' 個本機 PDF，可單頁閱覽' : '該資料夾內沒有 PDF');
+  toast(n ? '已載入 ' + n + ' 個本機 PDF，可開始閱覽' : '該資料夾內沒有 PDF');
   if(n && PV.r) pvOpenDoc();
 }
 function pvFile(r){
@@ -1324,9 +1341,43 @@ function pvPdfReady(){
   catch(e){ return false; }
 }
 function pvSetPage(n){ PV.page = Math.min(Math.max(1, n | 0), PV.pages); }
+function pvGroupAt(f, n, total, cover){
+  const tot = Math.max(total || 0, 0);
+  if(!tot) return { start:0, count:0 };
+  f = Math.min(Math.max(f | 0, 0), tot - 1);
+  const c = Math.min(Math.max(cover || 0, 0), tot);
+  if(c > 0 && f < c) return { start:0, count:c };
+  const base = c > 0 ? c : 0;
+  const start = base + Math.floor((f - base) / n) * n;
+  return { start, count: Math.min(n, tot - start) };
+}
+function pvGroupStarts(n, total, cover){
+  const tot = Math.max(total || 0, 0);
+  const out = [];
+  if(!tot) return out;
+  const c = Math.min(Math.max(cover || 0, 0), tot);
+  if(c > 0) out.push(0);
+  for(let s = c; s < tot; s += n) out.push(s);
+  if(!out.length) out.push(0);
+  return out;
+}
+function pvStepGroup(focus, n, total, cover, delta){
+  const g = pvGroupAt(focus, n, total, cover);
+  const starts = pvGroupStarts(n, total, cover);
+  const i = starts.indexOf(g.start);
+  const j = i + delta;
+  if(i < 0 || j < 0 || j >= starts.length) return null;
+  return starts[j];
+}
 function pvBar(){
   const rn = document.getElementById('rvNow'), rt = document.getElementById('rvTotal');
-  if(rn) rn.textContent = PV.page; if(rt) rt.textContent = PV.pages;
+  const multi = PV.mode === 'pdfjs' && PV.cols > 1 && PV.pages > 1;
+  if(multi){
+    const g = pvGroupAt(PV.page - 1, PV.cols, PV.pages, 1);
+    const ge = g.start + g.count - 1;
+    if(rn) rn.textContent = g.count > 1 ? ((g.start + 1) + '–' + (ge + 1)) : String(g.start + 1);
+  } else if(rn) rn.textContent = PV.page;
+  if(rt) rt.textContent = PV.pages;
   $('#pvCount').textContent = PV.pages;
   $('#pvPage').value = PV.page;
   $('#pvZoom').textContent = PV.mode === 'pdfjs' && PV.pageScale
@@ -1336,6 +1387,58 @@ function pvBar(){
   const act = document.querySelector('.pvpg.on');
   if(act && act.scrollIntoView) act.scrollIntoView({block:'nearest', inline:'center'});
 }
+function pvCancelTasks(){
+  if(PV.task){ try { PV.task.cancel(); } catch(e){} PV.task = null; }
+  if(PV.multiTasks && PV.multiTasks.length){
+    PV.multiTasks.forEach(t => { try { t.cancel(); } catch(e){} });
+  }
+  PV.multiTasks = [];
+  const g = $('#pvGrid');
+  if(g){ g.hidden = true; g.innerHTML = ''; }
+}
+function pvSyncCols(){
+  const sel = $('#pvCols'), inp = $('#pvColsCustom');
+  if(!sel) return;
+  const can = PV.mode === 'pdfjs';
+  sel.hidden = !can;
+  const preset = [1, 2, 3, 4, 6, 8];
+  if(can){
+    const v = PV.cols || 1;
+    sel.value = preset.indexOf(v) >= 0 ? String(v) : 'custom';
+    if(inp){ inp.hidden = sel.value !== 'custom'; inp.value = String(v); }
+  } else if(inp){ inp.hidden = true; }
+}
+function pvColsChange(sel){
+  const inp = $('#pvColsCustom');
+  if(sel.value === 'custom'){
+    if(inp){ inp.hidden = false; inp.value = String(PV.cols || 4); try { inp.focus(); inp.select(); } catch(e){} }
+    return;
+  }
+  if(inp) inp.hidden = true;
+  setPvCols(sel.value);
+}
+function setPvCols(v){
+  v = Math.min(Math.max(parseInt(v, 10) || 1, 1), 16);
+  if(v === PV.cols){ pvSyncCols(); return; }
+  PV.cols = v;
+  try { localStorage.setItem('dz-pdf-cols', String(v)); } catch(e){}
+  pvSyncCols();
+  if(PV.mode === 'pdfjs' && PV.doc){
+    if(PV.fit === 'free'){ PV.fit = 'page'; PV.zoom = 1; }
+    pvDraw();
+    pvBar();
+  }
+}
+function pvColsFor(n){
+  if(n <= 1) return 1;
+  if(n === 2) return 2;
+  if(n === 3) return 3;
+  if(n <= 4) return 2;
+  if(n <= 6) return 3;
+  if(n <= 8) return 4;
+  if(n <= 9) return 3;
+  return 4;
+}
 function pvIframeHash(){
   const head = 'page=' + PV.page + '&toolbar=0&navpanes=0&statusbar=0';
   if(PV.fit === 'width') return head + '&view=FitH';
@@ -1343,6 +1446,9 @@ function pvIframeHash(){
   return head + '&view=FitV';
 }
 function pvLoadIframe(){
+  PV.mode = 'iframe';
+  pvCancelTasks();
+  pvSyncCols();
   const url = pdfOf(PV.r) + '#' + pvIframeHash();
   const f = $('#pvFrame');
   f.hidden = false;
@@ -1351,7 +1457,7 @@ function pvLoadIframe(){
   if(note && PVH.dir){
     note.innerHTML = PVH.perm === 'granted'
       ? '本機資料夾授權有效，但此冊讀取失敗，暫用內置引擎。<button class="vbtn" type="button" onclick="pvAskDir()">重新選擇</button>'
-      : '已記住本機資料夾，瀏覽器需要重新授權才能單頁閱覽。<button class="vbtn" type="button" onclick="pvAskDir()">恢復授權</button>';
+      : '已記住本機資料夾，瀏覽器需要重新授權才能使用 PDF.js 閱覽。<button class="vbtn" type="button" onclick="pvAskDir()">恢復授權</button>';
   }
   note.classList.toggle('show', true);
   if(f.getAttribute('src') !== url){
@@ -1363,8 +1469,9 @@ function pvLoadIframe(){
 }
 async function pvDraw(){
   if(!PV.doc) return;
+  if(PV.cols > 1) return pvDrawMulti();
   const my = ++pvSeq;
-  if(PV.task){ try { PV.task.cancel(); } catch(e){} PV.task = null; }
+  pvCancelTasks();
   const stage = $('#pvStage');
   const pg = await PV.doc.getPage(PV.page);
   if(my !== pvSeq) return;
@@ -1406,9 +1513,103 @@ async function pvDraw(){
   if(PV.page < PV.pages) PV.doc.getPage(PV.page + 1).catch(() => {});
   if(PV.page > 1) PV.doc.getPage(PV.page - 1).catch(() => {});
 }
+async function pvDrawMulti(){
+  if(!PV.doc) return;
+  const my = ++pvSeq;
+  pvCancelTasks();
+  const total = PV.pages || 0;
+  if(!total) return;
+  const n = PV.cols;
+  const focus = Math.min(Math.max(PV.page - 1, 0), total - 1);
+  const grp = pvGroupAt(focus, n, total, 1);
+  const gs = grp.start;
+  const count = grp.count;
+  const grid = $('#pvGrid');
+  const cvSingle = $('#pvCanvas');
+  const fr = $('#pvFrame');
+  cvSingle.hidden = true;
+  fr.hidden = true;
+  if(fr.getAttribute('src')) fr.removeAttribute('src');
+  grid.hidden = false;
+  grid.innerHTML = '';
+  const gapX = 14;
+  const stage = $('#pvStage');
+  const loaded = await Promise.all(Array.from({ length: count }, (_, k) =>
+    PV.doc.getPage(gs + k + 1).catch(() => null)));
+  if(my !== pvSeq) return;
+  const vps = loaded.map(p => { try { return p ? p.getViewport({ scale: 1 }) : null; } catch(e){ return null; } });
+  if(!vps.some(Boolean)) return;
+  const firstVp = vps.find(Boolean);
+  const dims = vps.map(vp => vp ? { w: vp.width, h: vp.height } : { w: firstVp.width, h: firstVp.height });
+  const aspects = dims.map(d => d.w / d.h);
+  const aspectSum = aspects.reduce((a, b) => a + b, 0) || 1;
+  const W = Math.max(160, stage.clientWidth - 104);
+  const H = Math.max(160, stage.clientHeight - 112);
+  PV.pageScale = Math.min(W / firstVp.width, H / firstVp.height);
+  let boxH;
+  if(PV.fit === 'page') boxH = H;
+  else if(PV.fit === 'width') boxH = (W - gapX * (count - 1)) / aspectSum;
+  else boxH = PV.zoom * firstVp.height;
+  boxH = Math.max(8, boxH);
+  PV.curScale = boxH / (firstVp.height || 1);
+  const pagePx = aspects.map(a => ({ w: boxH * a, h: boxH }));
+  const rowWidthPx = pagePx.reduce((a, p) => a + p.w, 0) + gapX * (count - 1);
+  grid.style.width = rowWidthPx.toFixed(2) + 'px';
+  grid.style.gap = '0px';
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  const rowEl = document.createElement('div');
+  rowEl.className = 'pv-row';
+  rowEl.style.gap = gapX + 'px';
+  for(let k = 0; k < count; k++){
+    const pno = gs + k + 1;
+    const cell = document.createElement('div');
+    cell.className = 'pv-cell' + (pno === PV.page ? ' on' : '');
+    cell.style.width = pagePx[k].w.toFixed(2) + 'px';
+    cell.style.height = boxH.toFixed(2) + 'px';
+    const cv = document.createElement('canvas');
+    cv.dataset.page = pno;
+    cv.width = Math.max(1, Math.round(pagePx[k].w * dpr));
+    cv.height = Math.max(1, Math.round(pagePx[k].h * dpr));
+    const lab = document.createElement('span');
+    lab.className = 'pv-no';
+    lab.textContent = '第 ' + pno + ' 頁';
+    cell.appendChild(cv); cell.appendChild(lab); rowEl.appendChild(cell);
+  }
+  grid.appendChild(rowEl);
+  pvBar();
+  for(let k = 0; k < count; k++){
+    if(my !== pvSeq) return;
+    const pno = gs + k + 1;
+    const pg = loaded[k];
+    const cv = grid.querySelector('canvas[data-page="' + pno + '"]');
+    if(!pg || !cv) continue;
+    const vp1 = vps[k];
+    const vp = pg.getViewport({ scale: Math.max(0.02, (pagePx[k].w * dpr) / vp1.width) });
+    cv.width = Math.max(1, Math.floor(vp.width));
+    cv.height = Math.max(1, Math.floor(vp.height));
+    const ctx = cv.getContext('2d', { alpha: false });
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    const task = pg.render({ canvasContext: ctx, viewport: vp });
+    PV.multiTasks.push(task);
+    try { await task.promise; }
+    catch(e){
+      if(e && (e.name === 'RenderingCancelledException' || e.name === 'AbortException')) return;
+    }
+    if(my !== pvSeq) return;
+    cv.dataset.ready = '1';
+  }
+  if(my !== pvSeq) return;
+  const actCell = grid.querySelector('.pv-cell.on');
+  if(actCell && actCell.scrollIntoView) actCell.scrollIntoView({ block:'nearest', inline:'nearest' });
+  stage.scrollTop = 0;
+  pvBar();
+}
 async function pvOpenDoc(){
   const my = ++pvSeq;
   PV.mode = 'loading';
+  pvCancelTasks();
+  pvSyncCols();
   $('#pvCanvas').hidden = true;
   $('#pvFrame').hidden = true;
   $('#pvNote').classList.toggle('show', false);
@@ -1441,6 +1642,7 @@ async function pvOpenDoc(){
     PV.pages = doc.numPages || PV.pages;
     PV.page = Math.min(PV.page, PV.pages);
     PV.mode = 'pdfjs';
+    pvSyncCols();
     $('#pvPages').innerHTML = Array.from({length: PV.pages}, (_, i) =>
       `<button class="pvpg${i+1 === PV.page ? ' on' : ''}" data-p="${i+1}" onclick="pvGo(${i+1})">${i+1}</button>`).join('');
     await pvDraw();
@@ -1455,6 +1657,15 @@ function pvGo(n){
   pvSetPage(n);
   if(PV.mode === 'pdfjs') pvDraw(); else pvLoadIframe();
   pvBar();
+}
+function pvStep(delta){
+  if(!PV.r) return;
+  if(PV.mode === 'pdfjs' && PV.cols > 1){
+    const next = pvStepGroup(PV.page - 1, PV.cols, PV.pages, 1, delta);
+    if(next != null) pvGo(next + 1);
+    return;
+  }
+  pvGo(PV.page + delta);
 }
 function pvFit(m){
   if(!PV.r) return;
@@ -1551,6 +1762,7 @@ function pvClose(){
   $('#pdfView').hidden = true;
   document.body.style.overflow = '';
   $('#pvFrame').removeAttribute('src');
+  pvCancelTasks();
   $('#pvCanvas').hidden = true;
   $('#pvNote').classList.remove('show');
   if(PV.task){ try{ PV.task.cancel(); }catch(e){} PV.task = null; }
@@ -1558,6 +1770,7 @@ function pvClose(){
   const rvCv = $('#pvCanvas'); if(rvCv){ rvCv.width = 0; rvCv.height = 0; }
   const rvPg = $('#pvPages'); if(rvPg) rvPg.innerHTML = '';
   PV.r = null; PV.mode = 'iframe';
+  pvSyncCols();
 }
 document.addEventListener('keydown', e => {
   const el = document.getElementById('pdfView');
@@ -1565,8 +1778,8 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape'){ e.preventDefault(); pvClose(); return; }
   if(e.target && e.target.tagName === 'INPUT') return;
   const k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  if(e.key === 'ArrowRight' || e.key === 'PageDown' || k === 'd'){ e.preventDefault(); pvGo(PV.page + 1); }
-  else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || k === 'a'){ e.preventDefault(); pvGo(PV.page - 1); }
+  if(e.key === 'ArrowRight' || e.key === 'PageDown' || k === 'd'){ e.preventDefault(); pvStep(1); }
+  else if(e.key === 'ArrowLeft' || e.key === 'PageUp' || k === 'a'){ e.preventDefault(); pvStep(-1); }
   else if(e.key === 'ArrowUp' || k === 'w'){ e.preventDefault(); stepVol(-1); }
   else if(e.key === 'ArrowDown' || k === 's'){ e.preventDefault(); stepVol(1); }
   else if(e.key === 'Home'){ e.preventDefault(); pvGo(1); }
