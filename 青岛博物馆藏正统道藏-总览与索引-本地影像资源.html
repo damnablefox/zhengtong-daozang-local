@@ -1366,6 +1366,12 @@ window.addEventListener('message', e => {
   if(d.type === 'zt-open-first' && d.coll === 'qd'){ const f = FUNS.find(x => x[2] > 0); if(f){ const p = svQdPayload(f[0], 0); if(p) svPost(p); } }
 });
 
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if(window.self === window.top) return;
+  if(d.type === 'zt-nav-step' && d.coll === 'qd' && d.key != null){ const act = FUNS.filter(f => f[2] > 0); const i = act.findIndex(f => f[0] === d.key); if(i >= 0){ const f = act[i + (d.delta || 0)]; if(f){ const p = svQdPayload(f[0], 0); if(p) svPost(p); } } }
+});
+
 function rvOpenContext(ctx){
   try{
     const han = String(ctx && ctx.han || '').trim();

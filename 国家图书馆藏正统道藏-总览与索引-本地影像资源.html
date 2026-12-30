@@ -1759,6 +1759,12 @@ window.addEventListener('message', e => {
   if(d.type === 'zt-open-first' && d.coll === 'nlc'){ if(ROWS.length) svPost(svNlcPayload(ROWS[0])); }
 });
 
+window.addEventListener('message', e => {
+  const d = e.data || {};
+  if(window.self === window.top) return;
+  if(d.type === 'zt-nav-step' && d.coll === 'nlc' && d.key){ const i = ROWS.findIndex(x => x[0] === d.key.b && x[1] === d.key.v); if(i >= 0){ const r = ROWS[i + (d.delta || 0)]; if(r) svPost(svNlcPayload(r)); } }
+});
+
 function rvOpenContext(ctx){
   try{
     const han = String(ctx && ctx.han || '').trim();
