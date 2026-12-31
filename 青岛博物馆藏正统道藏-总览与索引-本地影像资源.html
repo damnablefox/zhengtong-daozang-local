@@ -519,6 +519,8 @@
 
   .vstage-wrap img,.vstage-wrap canvas,.vstage-wrap iframe{filter:brightness(var(--img-b,1)) contrast(var(--img-c,1)) sepia(var(--img-s,0))}
   .vstage-wrap img{display:block;margin:0 auto;background:transparent;border-radius:3px;box-shadow:0 44px 80px rgba(0,0,0,.78),0 4px 14px rgba(0,0,0,.5)}
+  .vstage{direction:rtl}
+  .vstage-wrap .vstage img{direction:ltr;margin:0}
   .vstage-wrap .vstage.fit-h img{height:auto;width:auto;max-width:none}
   .vstage-wrap .vstage.fit-w img{width:100%;height:auto;max-width:100%}
   .vstage-wrap canvas{display:block;margin:0 auto;background:#fff;border-radius:3px;box-shadow:0 44px 80px rgba(0,0,0,.78),0 4px 14px rgba(0,0,0,.5)}
@@ -580,7 +582,7 @@
   /* ── 底欄 ── */
   .vfoot{
     grid-area:foot;position:relative;z-index:4;display:flex;align-items:center;gap:16px;min-height:28px;padding:0 4px;
-    font-size:10.5px;color:var(--gl-txt-3);letter-spacing:.05em;
+    border-top:0;line-height:normal;font-size:10.5px;color:var(--gl-txt-3);letter-spacing:.05em;
   }
   .vfoot-src{color:var(--gl-accent-2);text-decoration:none;font-family:var(--f-kai);font-size:11px;letter-spacing:.06em;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
   .vfoot-src:hover{color:#fff;border-bottom-color:var(--gl-accent-2)}
@@ -1010,6 +1012,15 @@ function openViewer(seq, start){
   const th = THUMB[String(seq)];
   const f = FUNS.find(x => x[0] === seq);
   if(!th || !th.length){ toast('該函無影像'); return; }
+  const view = $('#viewer'), img = $('#vimg');
+  if(view && view.hidden && V.seq === seq && V.imgs.length && img && img.complete && img.naturalWidth){
+    view.hidden = false;
+    document.body.style.overflow = 'hidden';
+    ztSend();
+    if(typeof start === 'number' && start >= 0 && start < th.length && start !== V.idx) vGo(start);
+    else applyZoom();
+    return;
+  }
   if(V.seq !== seq) clearCache();
   V.seq = seq; V.imgs = th; V.idx = (start && start > 0 && start < th.length) ? start : 0;
   $('#vthumbs').innerHTML = th.map((_, i) =>
@@ -1047,7 +1058,7 @@ function vGo(i){
   ZOOM = 1;
   img.style.height = ''; img.style.width = '';
   loadTip(true);
-  img.onload = () => { applyZoom(); st.scrollLeft = st.scrollWidth; st.scrollTop = 0; loadTip(false); };
+  img.onload = () => { applyZoom(); st.scrollLeft = 0; st.scrollTop = 0; loadTip(false); };
   img.onerror = () => { loadTip(false); toast('影像載入失敗'); };
   img.src = u;
   $('#vCount').textContent = (V.idx + 1) + ' / ' + V.imgs.length;
@@ -1057,7 +1068,7 @@ function vGo(i){
   const act = document.querySelector('.vth.on');
   if(act) act.scrollIntoView({block:'nearest', inline:'center'});
   applyZoom();
-  st.scrollLeft = st.scrollWidth; st.scrollTop = 0;
+  st.scrollLeft = 0; st.scrollTop = 0;
   preloadFig(V.idx - 1);
   preloadFig(V.idx + 1);
 }
@@ -1081,14 +1092,22 @@ function vsMarkFun(seq){
   if(cur && cur.scrollIntoView) cur.scrollIntoView({block:'nearest'});
 }
 renderVsFuns();
-function vClose(){ ztClose(); clearCache(); $('#vthumbs').innerHTML = ''; $('#viewer').hidden = true; document.body.style.overflow = ''; $('#vimg').removeAttribute('src'); ZOOM = 1; $('#vimg').style.height = ''; $('#vimg').style.width = ''; }
+function vClose(){
+  ztClose();
+  const img = $('#vimg');
+  const ready = !!(V.imgs.length && img && img.complete && img.naturalWidth);
+  $('#viewer').hidden = true;
+  document.body.style.overflow = '';
+  if(ready) return;
+  clearCache(); $('#vthumbs').innerHTML = ''; $('#vimg').removeAttribute('src'); ZOOM = 1; $('#vimg').style.height = ''; $('#vimg').style.width = '';
+}
 function vMode(m){
   $('#vstage').className = 'vstage ' + m;
   ZOOM = 1;
   const img = $('#vimg'), st = $('#vstage');
   img.style.height = ''; img.style.width = '';
   applyZoom();
-  st.scrollLeft = st.scrollWidth;
+  st.scrollLeft = 0;
 }
 /* ── 缩放（滚轮，以指针为锚点） ── */
 let ZOOM = 1;
@@ -1124,7 +1143,9 @@ function applyZoom(){
     e.preventDefault();
     const r = st.getBoundingClientRect();
     const ox = e.clientX - r.left, oy = e.clientY - r.top;
-    const ix = st.scrollLeft + ox, iy = st.scrollTop + oy;
+    const iy = st.scrollTop + oy;
+    const cw = st.clientWidth;
+    const dRight = cw - st.scrollLeft - ox;
     const oldW = img.offsetWidth || 1;
     const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
     const nz = Math.min(Math.max(ZOOM * factor, 0.25), 8);
@@ -1132,7 +1153,7 @@ function applyZoom(){
     ZOOM = nz;
     applyZoom();
     const k = (img.offsetWidth || 1) / oldW;
-    st.scrollLeft = ix * k - ox;
+    st.scrollLeft = st.clientWidth - dRight * k - ox;
     st.scrollTop = iy * k - oy;
   }, {passive: false});
 })();

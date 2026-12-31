@@ -238,8 +238,14 @@
   .pvstage canvas{display:block;margin:12px auto;background:#fff;box-shadow:0 4px 26px rgba(0,0,0,.5)}
   .pvstage [hidden]{display:none!important}
   .pvstage .pv-grid{display:flex;flex-direction:column;align-items:flex-end;gap:26px;width:max-content;margin:0 auto}
+  .pvstage.pv-multi{direction:rtl}
+  .pvstage.pv-multi .pv-grid{margin:0}
   .pvstage .pv-row{display:flex;flex-direction:row;direction:rtl;align-items:flex-start;gap:14px;flex:0 0 auto}
   .pvstage .pv-cell{position:relative;flex:0 0 auto;background:#fff;box-shadow:0 4px 26px rgba(0,0,0,.5);line-height:0;direction:ltr}
+  .pvstage .pv-cell.pv-cell-loading{background:color-mix(in srgb,var(--gl-accent) 22%,#0c131a);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gl-accent) 48%,transparent),0 4px 20px rgba(0,0,0,.35)}
+  .pvstage .pv-cell.pv-cell-loading canvas{visibility:hidden}
+  .pvstage .pv-cell.pv-cell-loading::after{content:"載入中…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gl-accent);font-family:var(--f-kai);font-size:12px;letter-spacing:.16em;line-height:1;pointer-events:none}
+  .pvstage .pv-cell.pv-cell-loading .pv-no{color:var(--gl-accent)}
   .pvstage .pv-cell canvas{display:block;width:100%;height:100%;margin:0;box-shadow:none}
   .pvstage .pv-cell.on{outline:2px solid var(--gl-accent);outline-offset:2px}
   .pvstage .pv-no{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:10px;color:var(--gl-txt-3);line-height:1;white-space:nowrap}
@@ -640,7 +646,7 @@
   /* ── 底欄 ── */
   .vfoot{
     grid-area:foot;position:relative;z-index:4;display:flex;align-items:center;gap:16px;min-height:28px;padding:0 4px;
-    font-size:10.5px;color:var(--gl-txt-3);letter-spacing:.05em;
+    border-top:0;line-height:normal;font-size:10.5px;color:var(--gl-txt-3);letter-spacing:.05em;
   }
   .vfoot-src{color:var(--gl-accent-2);text-decoration:none;font-family:var(--f-kai);font-size:11px;letter-spacing:.06em;border-bottom:1px solid transparent;transition:.18s;white-space:nowrap}
   .vfoot-src:hover{color:#fff;border-bottom-color:var(--gl-accent-2)}
@@ -1448,6 +1454,7 @@ function pvIframeHash(){
 function pvLoadIframe(){
   PV.mode = 'iframe';
   pvCancelTasks();
+  $('#pvStage').classList.remove('pv-multi');
   pvSyncCols();
   const url = pdfOf(PV.r) + '#' + pvIframeHash();
   const f = $('#pvFrame');
@@ -1473,6 +1480,7 @@ async function pvDraw(){
   const my = ++pvSeq;
   pvCancelTasks();
   const stage = $('#pvStage');
+  stage.classList.remove('pv-multi');
   const pg = await PV.doc.getPage(PV.page);
   if(my !== pvSeq) return;
   const base = pg.getViewport({ scale: 1 });
@@ -1534,6 +1542,7 @@ async function pvDrawMulti(){
   grid.innerHTML = '';
   const gapX = 14;
   const stage = $('#pvStage');
+  stage.classList.add('pv-multi');
   const loaded = await Promise.all(Array.from({ length: count }, (_, k) =>
     PV.doc.getPage(gs + k + 1).catch(() => null)));
   if(my !== pvSeq) return;
@@ -1563,7 +1572,7 @@ async function pvDrawMulti(){
   for(let k = 0; k < count; k++){
     const pno = gs + k + 1;
     const cell = document.createElement('div');
-    cell.className = 'pv-cell' + (pno === PV.page ? ' on' : '');
+    cell.className = 'pv-cell pv-cell-loading' + (pno === PV.page ? ' on' : '');
     cell.style.width = pagePx[k].w.toFixed(2) + 'px';
     cell.style.height = boxH.toFixed(2) + 'px';
     const cv = document.createElement('canvas');
@@ -1576,6 +1585,8 @@ async function pvDrawMulti(){
     cell.appendChild(cv); cell.appendChild(lab); rowEl.appendChild(cell);
   }
   grid.appendChild(rowEl);
+  stage.scrollLeft = 0;
+  stage.scrollTop = 0;
   pvBar();
   for(let k = 0; k < count; k++){
     if(my !== pvSeq) return;
@@ -1598,6 +1609,7 @@ async function pvDrawMulti(){
     }
     if(my !== pvSeq) return;
     cv.dataset.ready = '1';
+    const cell = cv.closest('.pv-cell'); if(cell) cell.classList.remove('pv-cell-loading');
   }
   if(my !== pvSeq) return;
   const actCell = grid.querySelector('.pv-cell.on');
@@ -1733,6 +1745,14 @@ function ztClose(){
 function openPdfBy(b, v, page){
   const r = ROWS.find(x => x[0] === b && x[1] === v);
   if(!r){ toast('找不到該冊'); return; }
+  const view = $('#pdfView');
+  if(view && view.hidden && PV.r === r && (PV.mode === 'pdfjs' ? !!PV.doc : PV.mode === 'iframe')){
+    view.hidden = false;
+    document.body.style.overflow = 'hidden';
+    ztSend();
+    if(PV.mode === 'pdfjs' && PV.doc) pvBar();
+    return;
+  }
   PV.r = r; PV.pages = r[2] || 1; PV.page = Math.min(Math.max(page || 1, 1), PV.pages);
   PV.fit = 'page'; PV.zoom = 1;
   $('#pvTitle').textContent = '第 ' + p4(v) + ' 冊 · ' + bookName(b);
@@ -1759,8 +1779,14 @@ function stepVol(d){
 }
 function pvClose(){
   ztClose();
-  $('#pdfView').hidden = true;
+  const view = $('#pdfView');
+  const ready = PV.mode === 'pdfjs'
+    ? (!!PV.doc && !PV.task && !document.querySelector('#pvGrid .pv-cell-loading'))
+    : (PV.mode === 'iframe' && !!$('#pvFrame').getAttribute('src'));
+  view.hidden = true;
   document.body.style.overflow = '';
+  if(ready) return;
+  pvSeq++;
   $('#pvFrame').removeAttribute('src');
   pvCancelTasks();
   $('#pvCanvas').hidden = true;
@@ -1769,6 +1795,7 @@ function pvClose(){
   if(PV.doc){ try{ PV.doc.destroy(); }catch(e){} PV.doc = null; }
   const rvCv = $('#pvCanvas'); if(rvCv){ rvCv.width = 0; rvCv.height = 0; }
   const rvPg = $('#pvPages'); if(rvPg) rvPg.innerHTML = '';
+  $('#pvStage').classList.remove('pv-multi');
   PV.r = null; PV.mode = 'iframe';
   pvSyncCols();
 }
@@ -1801,10 +1828,17 @@ document.addEventListener('keydown', e => {
     if(Math.abs(next - old) < 1e-4) return;
     const r = stage.getBoundingClientRect();
     const ox = e.clientX - r.left, oy = e.clientY - r.top;
+    const multi = PV.cols > 1;
+    const dRight = stage.clientWidth - stage.scrollLeft - ox;
     const ix = (stage.scrollLeft + ox) / old, iy = (stage.scrollTop + oy) / old;
     PV.fit = 'free'; PV.zoom = next;
     pvDraw().then(() => {
-      stage.scrollLeft = ix * next - ox;
+      if(multi){
+        const k = next / old;
+        stage.scrollLeft = stage.clientWidth - dRight * k - ox;
+      } else {
+        stage.scrollLeft = ix * next - ox;
+      }
       stage.scrollTop = iy * next - oy;
     });
   }, {passive:false});
